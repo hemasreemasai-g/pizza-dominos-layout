@@ -1,0 +1,203 @@
+/* --- Global Styles and Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Use a simple, clean font. You may substitute this for the exact font family later. */
+    font-family: Arial, sans-serif; 
+}
+
+a {
+    text-decoration: none;
+}
+
+/* --- 1. Header/Navigation Bar (Flexbox) --- */
+header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 20px 50px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0070b4; /* Slightly different blue/red mix for contrast */
+}
+
+nav ul {
+    display: flex; 
+    list-style: none;
+    gap: 30px; 
+}
+
+nav a {
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* --- 2. Pizza Order/Menu Section - Red Cards (Grid) --- */
+.menu-cards-container {
+    display: grid; 
+    /* 3 columns of equal width for the cards */
+    grid-template-columns: repeat(3, 1fr); 
+    /* 2 rows are implied by the number of cards in the HTML */
+    gap: 1px; /* Minimal gap for the card outline effect */
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.card {
+    background-color: #cc0000; /* Dominos Red background */
+    color: white;
+    padding: 30px;
+    text-align: center;
+    /* Internal Flexbox for vertical alignment */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around; /* Distribute content evenly */
+    min-height: 450px; 
+}
+
+.card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; 
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 5px solid white; 
+}
+
+.card h3 {
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+.card p {
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: 80%;
+}
+
+.card button {
+    background-color: white;
+    color: #cc0000;
+    border: 1px solid white;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+/* --- 3. Service/Feature Section - Icons (Grid) --- */
+.services-container {
+    display: grid;
+    /* 3 columns of equal width */
+    grid-template-columns: repeat(3, 1fr); 
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.service-item {
+    padding: 40px 20px;
+    text-align: center;
+    border-right: 1px solid #eee; /* Vertical divider between items */
+    border-bottom: 1px solid #eee; /* Horizontal divider for the second row */
+    /* Internal Flexbox to stack content vertically */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Remove right border from items on the 3rd column (1st and 4th rows) */
+.service-item:nth-child(3n) {
+    border-right: none;
+}
+
+/* Remove bottom border from items on the last row */
+.services-container > .service-item:nth-last-child(-n+3) {
+    border-bottom: none;
+}
+
+.icon-placeholder {
+    font-size: 3em; /* Use large font size for placeholder emoji icons */
+    margin-bottom: 15px;
+}
+
+.service-item h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.service-item p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.line-divider {
+    width: 50%; 
+    height: 1px;
+    background-color: #e0e0e0;
+    margin-bottom: 10px;
+}
+
+.discover-link {
+    color: #cc0000; 
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* --- 4. App Download Section (Flexbox) --- */
+.app-download-section {
+    display: flex; 
+    align-items: center;
+    justify-content: space-around;
+    padding: 80px 50px;
+    background-color: #ffffff; /* Use white background */
+}
+
+.app-visuals {
+    position: relative;
+    display: flex;
+    /* This section might require precise positioning to get the overlap effect */
+}
+
+.app-visuals img {
+    max-height: 400px; 
+    width: auto;
+    object-fit: contain;
+}
+
+.app-visuals .phone-2 {
+    margin-left: -50px; /* Overlap the second phone over the first */
+    z-index: 2;
+}
+
+.app-content {
+    max-width: 400px;
+}
+
+.app-content h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.app-content p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.app-links img {
+    height: 50px; 
+    margin-right: 15px;
+}
